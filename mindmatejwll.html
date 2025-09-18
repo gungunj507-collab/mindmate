@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mental Health Chatbot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f8fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .chat-container {
+      width: 400px;
+      height: 600px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background: #6c63ff;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .chat-box {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      background: #f1f2f6;
+    }
+
+    .message {
+      margin: 8px 0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      max-width: 75%;
+      font-size: 14px;
+    }
+
+    .bot {
+      background: #e0e7ff;
+      align-self: flex-start;
+    }
+
+    .user {
+      background: #d1ffd6;
+      align-self: flex-end;
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      outline: none;
+    }
+
+    .chat-input button {
+      padding: 12px 20px;
+      background: #6c63ff;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+
+    .chat-input button:hover {
+      background: #5848d3;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">Mental Health Chatbot</div>
+    <div class="chat-box" id="chat-box">
+      <!-- Messages will appear here -->
+    </div>
+    <div class="chat-input">
+      <input type="text" id="user-input" placeholder="Type a message...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById("chat-box");
+
+    function addMessage(text, sender) {
+      const message = document.createElement("div");
+      message.classList.add("message", sender);
+      message.innerText = text;
+      chatBox.appendChild(message);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    // Greeting message
+    window.onload = () => {
+      addMessage("Hi, I’m here to support you. How are you feeling today?", "bot");
+    };
+
+    function sendMessage() {
+      const input = document.getElementById("user-input");
+      const userText = input.value.trim();
+      if (userText === "") return;
+
+      addMessage(userText, "user");
+      input.value = "";
+
+      // Bot responses
+      setTimeout(() => {
+        let botResponse = "";
+
+        if (userText.toLowerCase().includes("sad")) {
+          botResponse = "I'm sorry you're feeling sad. Do you want to talk about what’s bothering you?";
+        } else if (userText.toLowerCase().includes("anxious") || userText.toLowerCase().includes("anxiety")) {
+          botResponse = "I hear you. Anxiety can feel overwhelming. Would you like me to guide you through a short breathing exercise?";
+        } else if (userText.toLowerCase().includes("tired")) {
+          botResponse = "It sounds like you’re tired. Rest is important — have you had a chance to relax today?";
+        } else if (userText.toLowerCase().includes("ok") || userText.toLowerCase().includes("fine")) {
+          botResponse = "I’m glad to hear that. Remember, I’m here whenever you want to share anything.";
+        } else {
+          botResponse = "Thank you for sharing. Would you like to tell me more about how you feel?";
+        }
+
+        addMessage(botResponse, "bot");
+      }, 600);
+    }
+  </script>
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Puzzle & Chatbot</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:0;
+    background:#f0f8ff;
+    text-align:center;
+  }
+
+  header {
+    background:#007BFF;
+    color:white;
+    padding:15px;
+    font-size:20px;
+  }
+
+  main {
+    padding:15px;
+  }
+
+  #puzzleBox {
+    width:90%;
+    max-width:400px;
+    margin:20px auto;
+    padding:15px;
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+  }
+
+  input, button {
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:16px;
+    width:80%;
+  }
+
+  button {
+    background:#4CAF50;
+    color:white;
+    cursor:pointer;
+    width:84%;
+  }
+  button:hover { background:#45a049; }
+
+  #level { font-weight:bold; margin-bottom:10px; }
+
+  /* Chatbot button */
+  #chatBotBtn {
+    position:fixed;
+    bottom:20px;
+    left:20px;
+    background:#007BFF;
+    color:white;
+    border:none;
+    padding:15px;
+    border-radius:50%;
+    font-size:22px;
+    cursor:pointer;
+    box-shadow:0 2px 6px rgba(0,0,0,0.3);
+  }
+
+  /* Chat popup */
+  #chatPopup {
+    position:fixed;
+    bottom:80px;
+    left:50%;
+    transform:translateX(-50%);
+    width:90%;
+    max-width:320px;
+    height:400px;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.3);
+    display:none;
+    flex-direction:column;
+    overflow:hidden;
+  }
+
+  #chatHeader {
+    background:#007BFF;
+    color:white;
+    padding:10px;
+    font-size:16px;
+  }
+
+  #chatBody {
+    padding:10px;
+    height:280px;
+    overflow-y:auto;
+    background:#f9f9f9;
+  }
+
+  .botMsg {
+    text-align:left;
+    background:#e1f0ff;
+    margin:5px 0;
+    padding:6px;
+    border-radius:8px;
+  }
+
+  .userMsg {
+    text-align:right;
+    background:#d4f8d4;
+    margin:5px 0;
+    padding:6px;
+    border-radius:8px;
+  }
+
+  #chatInputSection {
+    display:flex;
+    border-top:1px solid #ccc;
+  }
+
+  #chatInput {
+    flex:1;
+    border:none;
+    padding:10px;
+    font-size:14px;
+  }
+
+  #chatSendBtn {
+    background:#28a745;
+    color:white;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+  }
+
+  .quickReply {
+    background:#ff9800;
+    margin:3px;
+    border-radius:5px;
+    padding:5px 8px;
+    font-size:12px;
+    cursor:pointer;
+    display:inline-block;
+  }
+
+</style>
+</head>
+<body>
+
+<header>🧠 Puzzle & Chatbot</header>
+<main>
+  <p>Enter your age:</p>
+  <input type="number" id="ageInput" placeholder="Your age">
+  <button onclick="checkAge()">Submit</button>
+
+  <div id="puzzleBox"></div>
+</main>
+
+<!-- Chatbot button -->
+<button id="chatBotBtn" onclick="toggleChat()">🗨️</button>
+
+<!-- Chat popup -->
+<div id="chatPopup">
+  <div id="chatHeader">💙 Mental Health Chat</div>
+  <div id="chatBody">
+    <div class="botMsg">Hi! I'm your support buddy 😊</div>
+    <div>
+      <span class="quickReply" onclick="quickReply('😊 I feel happy')">😊 Happy</span>
+      <span class="quickReply" onclick="quickReply('😔 I feel sad')">😔 Sad</span>
+      <span class="quickReply" onclick="quickReply('😣 I feel stressed')">😣 Stressed</span>
+    </div>
+  </div>
+  <div id="chatInputSection">
+    <input type="text" id="chatInput" placeholder="Type here...">
+    <button id="chatSendBtn" onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+  // --- Puzzle Levels ---
+  const levels = [
+    {level:"Moderate", words:["puzzle","happy","relief","smile","fun"]},
+    {level:"Tough", words:["challenge","breathing","motivation","strength"]},
+    {level:"Expert", words:["relaxation","determination","accomplishment","perseverance"]}
+  ];
+  let currentLevel=0, currentWord="";
+
+  function pickWord(){
+    const words=levels[currentLevel].words;
+    return words[Math.floor(Math.random()*words.length)];
+  }
+
+  function scramble(word){
+    return word.split('').sort(()=>Math.random()-0.5).join('');
+  }
+
+  function displayWord(){
+    document.getElementById("puzzleBox").innerHTML=`
+      <div id="level">Level ${currentLevel+1} - ${levels[currentLevel].level}</div>
+      <p id="scrambledWord">${scramble(currentWord)}</p>
+      <input type="text" id="userInput" placeholder="Enter your guess">
+      <button onclick="checkAnswer()">Check</button>
+      <p id="result"></p>
+    `;
+  }
+
+  function checkAnswer(){
+    const guess=document.getElementById("userInput").value.toLowerCase().trim();
+    const result=document.getElementById("result");
+    if(guess===currentWord){
+      result.innerHTML=`✅ Correct! The word was <b>${currentWord}</b>`;
+      currentLevel++;
+      if(currentLevel<levels.length){
+        currentWord=pickWord();
+        setTimeout(displayWord,1000);
+      } else {
+        result.innerHTML+="<br>🎉 You completed all levels!";
+        document.getElementById("scrambledWord").innerText="";
+      }
+    } else result.innerHTML="❌ Wrong! Try again!";
+  }
+
+  function checkAge(){
+    const age=parseInt(document.getElementById("ageInput").value);
+    const box=document.getElementById("puzzleBox");
+    if(age>=10 && age<=15){
+      currentLevel=0;
+      currentWord=pickWord();
+      displayWord();
+    } else if(age>15){
+      box.innerHTML="<p>🌱 Young Adult Zone: Breathing & Motivation</p>";
+    } else {
+      box.innerHTML="<p>❌ Only for ages 10+.</p>";
+    }
+  }
+
+  // --- Chatbot ---
+  function toggleChat(){
+    const popup=document.getElementById("chatPopup");
+    popup.style.display=(popup.style.display==="block")?"none":"block";
+  }
+
+  function sendMessage(){
+    const input=document.getElementById("chatInput");
+    const msg=input.value.trim();
+    if(msg==="") return;
+    addMessage("userMsg","You: "+msg);
+    botReply(msg);
+    input.value="";
+  }
+
+  function quickReply(text){
+    addMessage("userMsg","You: "+text);
+    botReply(text);
+  }
+
+  function addMessage(cls,text){
+    const body=document.getElementById("chatBody");
+    const div=document.createElement("div");
+    div.className=cls;
+    div.innerText=text;
+    body.appendChild(div);
+    body.scrollTop=body.scrollHeight;
+  }
+
+  function botReply(msg){
+    msg=msg.toLowerCase();
+    let reply="";
+    if(msg.includes("happy")) reply="That's awesome! Keep smiling 😄";
+    else if(msg.includes("sad")) reply="I’m here for you 💙 Remember, tough times pass.";
+    else if(msg.includes("stress")) reply="Take a deep breath… 🌱";
+    else reply="Tell me more about how you feel 💙";
+    addMessage("botMsg",reply);
+  }
+</script>
+
+</body>
+</html>
+
+
+<script>
+  function botReply(msg){
+    msg = msg.toLowerCase();
+    let reply = "";
+
+    if(msg.includes("happy") || msg.includes("😊")){
+      reply = "That's wonderful! Keep smiling 😄. Do you want a motivational quote?";
+    }
+    else if(msg.includes("sad") || msg.includes("depressed") || msg.includes("😔")){
+      reply = "I understand 😔. Try writing down one thing that makes you feel good today. 🌟";
+    }
+    else if(msg.includes("stress") || msg.includes("😣")){
+      reply = "Stress can be heavy. 🌱 Try this: inhale deeply for 4 sec, hold 4 sec, exhale 4 sec, repeat 3 times.";
+    }
+    else if(msg.includes("anxiety")){
+      reply = "Feeling anxious? 🌬️ Close your eyes, take 5 slow breaths, and focus on the present moment.";
+    }
+    else if(msg.includes("lonely") || msg.includes("alone")){
+      reply = "Loneliness is tough. Reach out to a friend, or do something you enjoy 🌈. Small connections help!";
+    }
+    else if(msg.includes("yes")){
+      reply = "Great 👍 You can try a short journaling prompt: 'Write one thing that gives you strength.'";
+    }
+    else if(msg.includes("quote")){
+      reply = "Here’s one: 🌟 'You are stronger than you think.' Keep going!";
+    }
+    else {
+      reply = "I'm here to listen 💙. Tell me more about how you feel.";
+    }
+
+    addMessage("botMsg", reply);
+  }
+</script>
